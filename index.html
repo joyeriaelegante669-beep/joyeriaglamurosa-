@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyería Elegante | Joyas Exclusivas</title>
+    <style>
+        /* Variables y reset */
+        :root {
+            --color-primary: #d4af37; /* Dorado elegante */
+            --color-secondary: #2c3e50; /* Azul oscuro */
+            --color-accent: #7f8c8d; /* Gris plateado */
+            --color-light: #ecf0f1; /* Blanco roto */
+            --color-dark: #2c3e50; /* Azul muy oscuro */
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* Header y navegación */
+        header {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Carrito de compras */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .cart-container {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            z-index: 101;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .cart-container.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-accent);
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .remove-item {
+            color: #e74c3c;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background-color: #c19b2e;
+        }
+
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400"><rect width="1200" height="400" fill="%232c3e50"/><text x="50%" y="50%" font-family="Arial" font-size="48" fill="%23d4af37" text-anchor="middle">Joyería Elegante</text></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #c19b2e;
+            transform: translateY(-3px);
+        }
+
+        /* Categorías */
+        .categories {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-secondary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem 0.5rem;
+            background-color: white;
+            border: 1px solid var(--color-accent);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            border-color: var(--color-primary);
+        }
+
+        /* Productos */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .product-description {
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+        }
+
+        /* Sección de contacto */
+        .contact {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 1rem;
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: #c19b2e;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 3rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--color-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal de pago */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 102;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover {
+            border-color: var(--color-primary);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .payment-option img {
+            max-width: 80px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--color-secondary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1.5rem 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .cart-container {
+                width: 300px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Joyería Elegante</div>
+            <div class="hamburger">☰</div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#categorias">Categorías</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="cart-icon">
+                🛒 <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carrito de compras -->
+    <div class="cart-container">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <div class="close-cart">×</div>
+        </div>
+        <div class="cart-items">
+            <!-- Los productos se agregarán aquí dinámicamente -->
+        </div>
+        <div class="cart-total">
+            Total: $<span id="cart-total-price">0</span>
+        </div>
+        <button class="checkout-btn">Proceder al Pago</button>
+    </div>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1>Joyería Elegante</h1>
+                <p>Descubre nuestra exclusiva colección de joyas finas</p>
+                <a href="#productos" class="btn">Ver Colección</a>
+            </div>
+        </section>
+
+        <!-- Productos -->
+        <section id="productos" class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            
+            <!-- Filtros por categoría -->
+            <div id="categorias" class="categories">
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">Todas</button>
+                    <button class="filter-btn" data-category="oro">Oro</button>
+                    <button class="filter-btn" data-category="plata">Plata</button>
+                    <button class="filter-btn" data-category="diamantes">Diamantes</button>
+                </div>
+            </div>
+
+            <!-- Grid de productos -->
+            <div class="products">
+                <!-- Producto 1 -->
+                <div class="product" data-category="oro">
+                    <img src="https://i.pinimg.com/736x/14/ec/58/14ec580f505a8e1c4cd7f2fb651ea234.jpg" alt="Anillo de Oro" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-title">anillo de Oro 18k</h3>
+                        <p class="product-description">Elegante anillo de oro amarillo de 18 quilates con diseño clásico.</p>
+                        <p class="product-price">$350.000</p>
+                        <button class="add-to-cart" data-id="1" data-name="Anillo de Oro 18k" data-price="350000" data-img="imagenes/anillo de oro.JPG">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product" data-category="plata">
+                    <img src="https://i.pinimg.com/1200x/8d/34/b1/8d34b19c3983ea5550e85691b9e0afa6.jpg" alt="Collar de Plata" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-title">Collar de Plata Sterling</h3>
+                        <p class="product-description">Hermoso collar de plata sterling con dije de corazón.</p>
+                        <p class="product-price">$180.000</p>
+                        <button class="add-to-cart" data-id="2" data-name="Collar de Plata Sterling" data-price="180000" data-img="imagenes/collar de plata.JPG">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product" data-category="diamantes">
+                    <img src="https://i.pinimg.com/736x/8a/71/f6/8a71f6680b96ced31eae73ec59070559.jpg" alt="Anillo de Diamantes" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-title">Anillo de Diamantes</h3>
+                        <p class="product-description">Lujoso anillo con diamantes genuinos y oro blanco de 14k.</p>
+                        <p class="product-price">$1.200.000</p>
+                        <button class="add-to-cart" data-id="3" data-name="Anillo de Diamantes" data-price="1200000" data-img="imagenes/anillo de diamante.JPG">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product" data-category="oro">
+                    <img src="https://i.pinimg.com/736x/7a/3c/a2/7a3ca2280f93d70c6c501cd3a9dbca2c.jpg"Aretes de Oro" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-title">Aretes de Oro 14k</h3>
+                        <p class="product-description">Aretes elegantes de oro amarillo con diseño moderno.</p>
+                        <p class="product-price">$250.000</p>
+                        <button class="add-to-cart" data-id="4" data-name="Aretes de Oro 14k" data-price="250000" data-img="imagenes/aretes de oro.JPG">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product" data-category="plata">
+                    <img src="https://i.pinimg.com/736x/31/43/5c/31435c65ba13ae70a58017bf90035bf8.jpg" alt="Pulsera de Plata" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-title">Pulsera de Plata</h3>
+                        <p class="product-description">Pulsera tejida de plata sterling con cierre seguro.</p>
+                        <p class="product-price">$220.000</p>
+                        <button class="add-to-cart" data-id="5" data-name="Pulsera de Plata" data-price="220000" data-img="imagenes/pulcera de plata.JPG">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                 <div class="product" data-category="diamantes">
+                    <img src="https://i.pinimg.com/736x/00/8d/fd/008dfd5a4f17248e819295eeaac11125.jpg"Collar de Diamantes" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-title">Collar de Diamantes</h3>
+                        <p class="product-description">Exclusivo collar con diamantes y esmeraldas en oro blanco.</p>
+                        <p class="product-price">$2.500.000</p>
+                        <button class="add-to-cart" data-id="6" data-name="Collar de Diamantes" data-price="2500000" data-img="IMAGENES/collar de diamantes.JPG">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de contacto -->
+        <section id="contacto" class="container contact">
+            <h2 class="section-title">Contáctanos</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group full">
+                    <label for="subject">Asunto</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group full">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Joyería Elegante</h3>
+                <p>Tu destino para joyas finas y exclusivas. Calidad y elegancia en cada pieza.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contáctanos</h3>
+                <p>📍 Calle 123 #45-67, Bogotá</p>
+                <p>📞 +57 1 234 5678</p>
+                <p>✉️ info@joyeriaelegante.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="#">📱</a>
+                    <a href="#">💻</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Joyería Elegante. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de pago -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="close-modal">×</div>
+            <h2 class="section-title">Selecciona tu método de pago</h2>
+            <div class="payment-options">
+                <div class="payment-option" data-method="nequi">
+                    <div>Nequi</div>
+                </div>
+                <div class="payment-option" data-method="daviplata">
+                    <div>Daviplata</div>
+                </div>
+                <div class="payment-option" data-method="credit-card">
+                    <div>Tarjeta de Crédito</div>
+                </div>
+                <div class="payment-option" data-method="bank-transfer">
+                    <div>Transferencia Bancaria</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variables globales
+            let cart = [];
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartContainer = document.querySelector('.cart-container');
+            const closeCart = document.querySelector('.close-cart');
+            const cartItems = document.querySelector('.cart-items');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            const cartCount = document.querySelector('.cart-count');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const paymentModal = document.getElementById('payment-modal');
+            const closeModal = document.querySelector('.close-modal');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const products = document.querySelectorAll('.product');
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            // Abrir/cerrar carrito
+            cartIcon.addEventListener('click', () => {
+                cartContainer.classList.add('active');
+            });
+
+            closeCart.addEventListener('click', () => {
+                cartContainer.classList.remove('active');
+            });
+
+            // Abrir/cerrar menú hamburguesa en móviles
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Filtrar productos por categoría
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remover clase active de todos los botones
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Agregar clase active al botón clickeado
+                    button.classList.add('active');
+                    
+                    const category = button.getAttribute('data-category');
+                    
+                    products.forEach(product => {
+                        if (category === 'all' || product.getAttribute('data-category') === category) {
+                            product.style.display = 'block';
+                        } else {
+                            product.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Agregar productos al carrito
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const name = e.target.getAttribute('data-name');
+                    const price = parseInt(e.target.getAttribute('data-price'));
+                    const img = e.target.getAttribute('data-img');
+                    
+                    // Verificar si el producto ya está en el carrito
+                    const existingProduct = cart.find(item => item.id === id);
+                    
+                    if (existingProduct) {
+                        existingProduct.quantity += 1;
+                    } else {
+                        cart.push({
+                            id,
+                            name,
+                            price,
+                            img,
+                            quantity: 1
+                        });
+                    }
+                    
+                    updateCart();
+                    // Mostrar el carrito al agregar un producto
+                    cartContainer.classList.add('active');
+                });
+            });
+
+            // Actualizar carrito
+            function updateCart() {
+                // Limpiar carrito
+                cartItems.innerHTML = '';
+                
+                let total = 0;
+                let count = 0;
+                
+                // Agregar productos al carrito
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-title">${item.name}</h4>
+                            <p class="cart-item-price">$${(item.price * item.quantity).toLocaleString()}</p>
+                            <p>Cantidad: ${item.quantity}</p>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">×</button>
+                    `;
+                    
+                    cartItems.appendChild(cartItem);
+                    
+                    total += item.price * item.quantity;
+                    count += item.quantity;
+                });
+                
+                // Actualizar total y contador
+                cartTotalPrice.textContent = total.toLocaleString();
+                cartCount.textContent = count;
+                
+                // Agregar event listeners a los botones de eliminar
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = e.target.getAttribute('data-id');
+                        removeFromCart(id);
+                    });
+                });
+            }
+
+            // Eliminar productos del carrito
+            function removeFromCart(id) {
+                cart = cart.filter(item => item.id !== id);
+                updateCart();
+            }
+
+            // Abrir modal de pago
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length > 0) {
+                    paymentModal.classList.add('active');
+                } else {
+                    alert('Tu carrito está vacío. Agrega algunos productos antes de pagar.');
+                }
+            });
+
+            // Cerrar modal de pago
+            closeModal.addEventListener('click', () => {
+                paymentModal.classList.remove('active');
+            });
+
+            // Seleccionar método de pago
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', (e) => {
+                    const method = e.currentTarget.getAttribute('data-method');
+                    alert(`Has seleccionado ${method} como método de pago. Redirigiendo...`);
+                    // Aquí normalmente redirigirías a la pasarela de pago correspondiente
+                    paymentModal.classList.remove('active');
+                    cartContainer.classList.remove('active');
+                    
+                    // Vaciar carrito después de "comprar"
+                    cart = [];
+                    updateCart();
+                });
+            });
+
+            // Cerrar modal al hacer clic fuera de él
+            window.addEventListener('click', (e) => {
+                if (e.target === paymentModal) {
+                    paymentModal.classList.remove('active');
+                }
+            });
+
+            // Validar formulario de contacto
+            document.querySelector('.contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
